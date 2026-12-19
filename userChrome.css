@@ -1,0 +1,171 @@
+:root {
+    --winbtn-bottom-radius: 8px;
+    --winbtn-top-right-radius: 8px;
+    --winbtn-min-hover: rgba(255, 255, 255, 0.2);
+    --winbtn-min-active: rgba(255, 255, 255, 0.12);
+    --winbtn-max-hover: rgba(255, 255, 255, 0.2);
+    --winbtn-max-active: rgba(255, 255, 255, 0.12);
+    --winbtn-close-hover: #c42b1c;
+    --winbtn-close-active: #9e1b1b;
+}
+
+@media -moz-pref("userchrome.winbuttons.rounded", false) {
+    :root {
+        --winbtn-bottom-radius: 0px;
+    }
+}
+
+@media -moz-pref("userchrome.winbuttons.traffic-colors") {
+    :root {
+        --winbtn-min-hover: #d48c20;
+        --winbtn-min-active: #aa7019;
+        --winbtn-max-hover: #15803d;
+        --winbtn-max-active: #166534;
+    }
+}
+
+:root[sizemode="normal"] {
+    border-radius: var(--winbtn-top-right-radius) !important;
+    overflow: clip !important;
+}
+
+:root[sizemode="normal"] body {
+    border-radius: var(--winbtn-top-right-radius) !important;
+    overflow: clip !important;
+}
+
+:root[sizemode="normal"] #navigator-toolbox,
+:root[sizemode="normal"] #titlebar,
+:root[sizemode="normal"] #TabsToolbar {
+    border-top-left-radius: var(--winbtn-top-right-radius) !important;
+    border-top-right-radius: var(--winbtn-top-right-radius) !important;
+}
+
+:root[sizemode="normal"] #browser,
+:root[sizemode="normal"] #tabbrowser-tabbox,
+:root[sizemode="normal"] #tabbrowser-tabpanels {
+    border-bottom-left-radius: var(--winbtn-top-right-radius) !important;
+    border-bottom-right-radius: var(--winbtn-top-right-radius) !important;
+}
+
+:root[sizemode="normal"] #browser {
+    overflow: clip !important;
+}
+
+@media -moz-pref("userchrome.winbuttons.win10mode") {
+    :root {
+        --winbtn-top-right-radius: 0px;
+    }
+
+    :root[sizemode="normal"],
+    :root[sizemode="normal"] body,
+    :root[sizemode="normal"] #navigator-toolbox,
+    :root[sizemode="normal"] #titlebar,
+    :root[sizemode="normal"] #TabsToolbar,
+    :root[sizemode="normal"] #browser,
+    :root[sizemode="normal"] #tabbrowser-tabbox,
+    :root[sizemode="normal"] #tabbrowser-tabpanels {
+        border-radius: 0px !important;
+    }
+}
+
+.titlebar-buttonbox-container,
+.titlebar-buttonbox {
+    align-items: flex-start !important;
+    align-self: flex-start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+}
+
+.titlebar-buttonbox .titlebar-button {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    width: 50px !important;
+    min-width: 50px !important;
+    height: 35px !important;
+    min-height: 0 !important;
+    max-height: 35px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 0 var(--winbtn-bottom-radius) var(--winbtn-bottom-radius) !important;
+    background-color: transparent !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 12px 12px !important;
+    list-style-image: none !important;
+    color: transparent !important;
+    fill: transparent !important;
+    stroke: transparent !important;
+    font-size: 0 !important;
+    transition: background-color 0.1s ease, opacity 0.1s ease !important;
+}
+
+.titlebar-buttonbox .titlebar-button > image,
+.titlebar-buttonbox .titlebar-button > .toolbarbutton-icon,
+.titlebar-buttonbox .titlebar-button::before,
+.titlebar-buttonbox .titlebar-button::after {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+.titlebar-buttonbox .titlebar-min {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1 6.5H11' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E") !important;
+}
+
+.titlebar-buttonbox .titlebar-max {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='1.5' y='1.5' width='9' height='9' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E") !important;
+}
+
+.titlebar-buttonbox .titlebar-restore {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 3.5V1.5H10.5V8.5H8.5M1.5 3.5H8.5V10.5H1.5Z' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E") !important;
+}
+
+.titlebar-buttonbox .titlebar-close {
+    border-radius: 0 0 0 var(--winbtn-bottom-radius) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5' fill='none' stroke='%23ffffff' stroke-width='1.1'/%3E%3C/svg%3E") !important;
+}
+
+:root[sizemode="normal"] .titlebar-buttonbox .titlebar-close {
+    border-top-right-radius: var(--winbtn-top-right-radius) !important;
+}
+
+.titlebar-buttonbox .titlebar-min:hover {
+    background-color: var(--winbtn-min-hover) !important;
+    opacity: 1 !important;
+}
+
+.titlebar-buttonbox .titlebar-min:active {
+    background-color: var(--winbtn-min-active) !important;
+    opacity: 1 !important;
+}
+
+.titlebar-buttonbox .titlebar-max:hover,
+.titlebar-buttonbox .titlebar-restore:hover {
+    background-color: var(--winbtn-max-hover) !important;
+    opacity: 1 !important;
+}
+
+.titlebar-buttonbox .titlebar-max:active,
+.titlebar-buttonbox .titlebar-restore:active {
+    background-color: var(--winbtn-max-active) !important;
+    opacity: 1 !important;
+}
+
+.titlebar-buttonbox .titlebar-close:hover {
+    background-color: var(--winbtn-close-hover) !important;
+    opacity: 1 !important;
+}
+
+.titlebar-buttonbox .titlebar-close:active {
+    background-color: var(--winbtn-close-active) !important;
+    opacity: 1 !important;
+}
+
+:root:-moz-window-inactive .titlebar-buttonbox .titlebar-button:not(:hover) {
+    opacity: 0.5 !important;
+}
